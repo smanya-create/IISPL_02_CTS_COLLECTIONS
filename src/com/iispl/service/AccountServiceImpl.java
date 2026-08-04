@@ -25,17 +25,18 @@ public class AccountServiceImpl implements AccountService {
 	public void updateBalance(String accountNumber, BigDecimal amount) {
 		// TODO Auto-generated method stub
 		try {
-		if(!accountMap.containsKey(accountNumber)) {
-			throw new AccountNotFoundException("Account Not Found");
-		}
-		else {
+		if(accountMap.containsKey(accountNumber)) {
 			Account account=accountMap.get(accountNumber);
 			accountMap.put(accountNumber,new Account(account.getAccountNumber(),account.getCustomerName(),account.getAccountBalance().add(amount),account.getBranchName()));
 			System.out.println("Amount Upadted Successfully ");
+			
+		}
+		else {
+			throw new AccountNotFoundException("Account Not Found");
 		}
 		}
 		catch(AccountNotFoundException e) {
-			e.printStackTrace();
+			System.out.println(e.getMessage());;
 		}
 		
 	}
@@ -52,7 +53,7 @@ public class AccountServiceImpl implements AccountService {
 			}
 	}
 		catch(AccountNotFoundException e) {
-			e.printStackTrace();
+			System.out.println(e.getMessage());
 		}
 	}
 	@Override
