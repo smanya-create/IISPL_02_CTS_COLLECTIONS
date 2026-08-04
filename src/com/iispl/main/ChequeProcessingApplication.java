@@ -37,8 +37,36 @@ public class ChequeProcessingApplication {
 	            System.out.print("Enter choice : ");
 	            choice=sc.nextInt();
 	            switch(choice) {
-	            case 1:accountService.displayAllAccounts();
+	            case 1:
+	            	accountService.displayAllAccounts();
 	            break;
+	            case 2:
+	            	System.out.println("Enter the account number:");
+	            	String accountNumber=sc.nextLine();
+	            	accountService.searchAccount(accountNumber);
+	            break;
+	            case 3:
+	            	System.out.println("Enter the account number:");
+	            	accountNumber=sc.nextLine();
+	            	System.out.println("Enter the amount:");
+	            	BigDecimal amount=sc.nextBigDecimal();
+	            	accountService.updateBalance(accountNumber, amount);
+	            break;
+	            case 4:
+	            	System.out.println("Enter the account number");
+	            	accountNumber=sc.nextLine();
+	            	Account account=accountService.searchAccount(accountNumber);
+	            	System.out.println("Enter the cheque number");
+	            	String chequeNumber=sc.nextLine();
+	            	System.out.println("Enter the cheque amount");
+	            	BigDecimal chequeAmount=sc.nextBigDecimal();
+	            	
+	            	Cheque cheque=new Cheque(chequeNumber,account,chequeAmount);
+	            	
+	            	
+	            	
+	            	
+	            
 	           
 	            }
 	        }while(choice!=7);
