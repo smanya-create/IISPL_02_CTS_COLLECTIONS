@@ -13,18 +13,19 @@ public class ChequeRepository {
 	        new TreeSet<>(new ChequePriorityComparator());
 	
 	public static boolean isDuplicate(String chequeNumber) {
-        return false;
+        return processedChequeNumbers.contains(chequeNumber);
     }
 
     public static void addProcessedChequeNumber(String chequeNumber) {
-      
+    	processedChequeNumbers.add(chequeNumber);
     }
 
     public static void addCheque(Cheque cheque) {
-     
+    	priorityCheques.add(cheque);
     }
 
     public static void removeCheque(Cheque cheque) {
+    	priorityCheques.remove(cheque);
        
     }
 
