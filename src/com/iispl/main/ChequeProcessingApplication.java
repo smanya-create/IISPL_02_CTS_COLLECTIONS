@@ -22,8 +22,10 @@ public class ChequeProcessingApplication {
 	        AccountService accountService = new AccountServiceImpl();
 	        ChequeService chequeService = new ChequeServiceImpl();
 	        BranchService branchService = new BranchServiceImpl();
-
-	       
+	        
+	        SampleData.loadSampleAccounts();
+	        int choice;
+	        do {
 	            System.out.println("\n========== CTS MENU ==========");
 	            System.out.println("1. Display All Accounts");
 	            System.out.println("2. Search Account");
@@ -33,7 +35,13 @@ public class ChequeProcessingApplication {
 	            System.out.println("6. Display Branch Report");
 	            System.out.println("7. Exit");
 	            System.out.print("Enter choice : ");
-
+	            choice=sc.nextInt();
+	            switch(choice) {
+	            case 1:accountService.displayAllAccounts();
+	            break;
+	           
+	            }
+	        }while(choice!=7);
 	         
 	}
 
