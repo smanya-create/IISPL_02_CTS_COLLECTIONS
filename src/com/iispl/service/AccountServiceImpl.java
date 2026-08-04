@@ -25,6 +25,7 @@ public class AccountServiceImpl implements AccountService {
 			Account account=accountMap.get(accountNumber);
 			accountMap.put(accountNumber,new Account(account.getAccountNumber(),account.getCustomerName(),account.getAccountBalance().add(amount),account.getBranchName()));
 			System.out.println("Amount Upadted Successfully ");
+			System.out.println("New Balance = "+account.getAccountBalance().add(amount));
 			
 		}
 		else {
