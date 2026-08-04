@@ -1,39 +1,71 @@
 package com.iispl.service;
 
 import java.math.BigDecimal;
+import java.util.HashMap;
+import java.util.Map;
 
+import com.iispl.exception.AccountNotFoundException;
 import com.iispl.model.Account;
 import com.iispl.repository.AccountRepository;
 
 public class AccountServiceImpl implements AccountService {
-
-	@Override
-	public void addAccount(Account account) {
-		// TODO Auto-generated method stub
-		
-	}
-
+	HashMap<String,Account> accountMap=AccountRepository.getAccountMap();
 	@Override
 	public Account searchAccount(String accountNumber) {
 		// TODO Auto-generated method stub
+		
+		if(accountMap.containsKey(accountNumber)) {
+			return accountMap.get(accountNumber);
+			}
+	
 		return null;
 	}
 
 	@Override
 	public void updateBalance(String accountNumber, BigDecimal amount) {
 		// TODO Auto-generated method stub
+		try {
+		if(!accountMap.containsKey(accountNumber)) {
+			throw new AccountNotFoundException("Account Not Found");
+		}
+		else {
+			Account account=accountMap.get(accountNumber);
+			accountMap.put(accountNumber,new Account(account.getAccountNumber(),account.getCustomerName(),account.getAccountBalance().add(amount),account.getBranchName()));
+			System.out.println("Amount Upadted Successfully ");
+		}
+		}
+		catch(AccountNotFoundException e) {
+			e.printStackTrace();
+		}
 		
 	}
 
 	@Override
 	public void deleteAccount(String accountNumber) {
 		// TODO Auto-generated method stub
-		
+		try {
+			if(accountMap.containsKey(accountNumber)) {
+				accountMap.remove(accountNumber);
+			}
+			else {
+				throw new AccountNotFoundException("Account Not Found");
+			}
 	}
-
+		catch(AccountNotFoundException e) {
+			e.printStackTrace();
+		}
+	}
 	@Override
 	public void displayAllAccounts() {
 		// TODO Auto-generated method stub
+		System.out.printf("%-15s %-20s %-15s %-20s%n","Account No", "Customer Name", "Balance", "Branch");
+		System.out.println("--------------------------------------------------------------------------");
+		for(Map.Entry<String, Account> entry:accountMap.entrySet()) {
+			Account account=entry.getValue();
+			System.out.printf("%-15s %-20s %-15.2f %-20s%n",account.getAccountNumber()+account.getCustomerName()+" "+account.getAccountBalance()+"  "+account.getBranchName());
+			
+		}
+		System.out.println("--------------------------------------------------------------------------");
 		
 	}
 
