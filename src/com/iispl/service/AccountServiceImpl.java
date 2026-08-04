@@ -62,7 +62,7 @@ public class AccountServiceImpl implements AccountService {
 		System.out.println("--------------------------------------------------------------------------");
 		for(Map.Entry<String, Account> entry:accountMap.entrySet()) {
 			Account account=entry.getValue();
-			System.out.printf("%-15s %-20s %-15.2f %-20s%n",account.getAccountNumber()+account.getCustomerName()+" "+account.getAccountBalance()+"  "+account.getBranchName());
+			System.out.printf("%-15s %-20s %-15s %-20s%n",account.getAccountNumber(),account.getCustomerName(),account.getAccountBalance(),account.getBranchName());
 			
 		}
 		System.out.println("--------------------------------------------------------------------------");
