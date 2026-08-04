@@ -44,7 +44,9 @@ public class ChequeServiceImpl implements ChequeService {
 	    	if(cheque.getChequeAmount().compareTo(BigDecimal.ZERO)<=0) {
 	    		throw new InvalidChequeException("Cheque Amount cannot be zero or negative");
 	    	}
-	    	
+	    	if(cheque.getChequeAmount().compareTo(cheque.getAccount().getAccountBalance())>0) {
+	    		throw new InvalidChequeException("Cheque Amount exceed balance");
+	    	}
 	        ChequeRepository.addCheque(cheque);
 	        ChequeRepository.addProcessedChequeNumber(cheque.getChequeNumber());
 	        BranchRepository.updateBranchCount(account.getBranchName());
