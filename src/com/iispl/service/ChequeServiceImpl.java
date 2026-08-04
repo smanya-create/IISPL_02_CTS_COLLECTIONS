@@ -31,12 +31,13 @@ public class ChequeServiceImpl implements ChequeService {
 	    	if(cheque.getChequeNumber()==null||cheque.getChequeNumber().isEmpty()) {
 	    		throw new InvalidChequeException("Cheque number cannot be blank");
 	    	}
-	    	if(cheque.getChequeNumber().length()<5||cheque.getChequeNumber().length()>10) {
-	    		throw new InvalidChequeException("Cheque number length must be 5 TO 10 characters");
-	    	}
 	    	if(!cheque.getChequeNumber().startsWith("CH")){
 	    		throw new InvalidChequeException("Cheque number must start with 'CH'");
 	    	}
+	    	if(cheque.getChequeNumber().length()<5||cheque.getChequeNumber().length()>10) {
+	    		throw new InvalidChequeException("Cheque number length must be 5 TO 10 characters");
+	    	}
+	    	
 	    	if (ChequeRepository.isDuplicate(cheque.getChequeNumber())) {
 	            throw new DuplicateChequeException("Duplicate Cheque Number");
 	        }
