@@ -31,7 +31,11 @@ public class Cheque {
 	}
 	@Override
 	public String toString() {
-		return "Cheque [chequeNumber=" + chequeNumber + ", account=" + account + ", chequeAmount=" + chequeAmount + "]";
+		 return String.format(
+		            "%-15s %-15s %-15s",
+		            chequeNumber,
+		            account.getAccountNumber(),
+		            chequeAmount);
 	}
 	
 	
