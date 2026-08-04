@@ -24,30 +24,36 @@ public class SampleData {
 
         AccountRepository.addAccount(new Account("SB1005", "Arjun",
                 new BigDecimal("120000"), "Thrissur"));
+        AccountRepository.addAccount(new Account("SB1006", "Neha",
+                new BigDecimal("85000"), "Kochi"));
+
+        AccountRepository.addAccount(new Account("SB1007", "Kiran",
+                new BigDecimal("45000"), "Bangalore"));
+
+        AccountRepository.addAccount(new Account("SB1008", "Divya",
+                new BigDecimal("98000"), "Thrissur"));
+
+        AccountRepository.addAccount(new Account("SB1009", "Rohit",
+                new BigDecimal("150000"), "Chennai"));
+
+        AccountRepository.addAccount(new Account("SB1010", "Ananya",
+                new BigDecimal("67000"), "Hyderabad"));
+
+        AccountRepository.addAccount(new Account("SB1011", "Vishal",
+                new BigDecimal("72000"), "Mysore"));
+
+        AccountRepository.addAccount(new Account("SB1012", "Meera",
+                new BigDecimal("110000"), "Kochi"));
+
+        AccountRepository.addAccount(new Account("SB1013", "Sanjay",
+                new BigDecimal("56000"), "Thrissur"));
+
+        AccountRepository.addAccount(new Account("SB1014", "Pooja",
+                new BigDecimal("134000"), "Bangalore"));
+
+        AccountRepository.addAccount(new Account("SB1015", "Nikhil",
+                new BigDecimal("92000"), "Coimbatore"));
     }
 
-    public static void loadSampleCheques() {
-
-        Account a1 = AccountRepository.getAccount("SB1001");
-        Account a2 = AccountRepository.getAccount("SB1002");
-        Account a3 = AccountRepository.getAccount("SB1003");
-        Account a4 = AccountRepository.getAccount("SB1004");
-        Account a5 = AccountRepository.getAccount("SB1005");
-
-        ChequeRepository.addCheque(new Cheque("CH1001", a1,
-                new BigDecimal("25000")));
-
-        ChequeRepository.addCheque(new Cheque("CH1002", a2,
-                new BigDecimal("75000")));
-
-        ChequeRepository.addCheque(new Cheque("CH1003", a3,
-                new BigDecimal("10000")));
-
-        ChequeRepository.addCheque(new Cheque("CH1004", a4,
-                new BigDecimal("50000")));
-
-        ChequeRepository.addCheque(new Cheque("CH1005", a5,
-                new BigDecimal("30000")));
-
-}
+    
 }

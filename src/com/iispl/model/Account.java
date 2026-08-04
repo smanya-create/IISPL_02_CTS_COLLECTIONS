@@ -39,8 +39,12 @@ public class Account {
 	}
 	@Override
 	public String toString() {
-		return "Account [accountNumber=" + accountNumber + ", customerName=" + customerName + ", accountBalance="
-				+ accountBalance + ", branchName=" + branchName + "]";
+		return String.format(
+	            "%-15s %-20s %-15s %-20s",
+	            accountNumber,
+	            customerName,
+	            accountBalance,
+	            branchName);
 	}
 	
 	

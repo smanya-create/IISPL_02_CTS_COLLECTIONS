@@ -11,14 +11,10 @@ import com.iispl.repository.AccountRepository;
 public class AccountServiceImpl implements AccountService {
 	HashMap<String,Account> accountMap=AccountRepository.getAccountMap();
 	@Override
-	public Account searchAccount(String accountNumber) {
-		// TODO Auto-generated method stub
-		
-		if(accountMap.containsKey(accountNumber)) {
-			return accountMap.get(accountNumber);
-			}
 	
-		return null;
+	public Account searchAccount(String accountNumber) {
+		System.out.println("Searching for: " + accountNumber);
+	    return AccountRepository.getAccount(accountNumber);
 	}
 
 	@Override
