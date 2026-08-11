@@ -23,6 +23,8 @@ public class BranchServiceImpl implements BranchService {
 
 	    for (Map.Entry<String, Integer> entry : branchReport.entrySet()) {
 	        System.out.printf("%-20s %d%n", entry.getKey(), entry.getValue());
+	     
+	       
 		
 	}
 
